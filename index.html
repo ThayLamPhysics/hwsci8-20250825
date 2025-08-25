@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài giảng KHTN 8 - Thầy Lâm</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            chtml: {
+                fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- Google Fonts: Roboto Slab & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --cannoli-cream: #F5F0E6;
+            --cream-tan: #DDC9B8;
+            --safari: #BCA997;
+            --sirocco: #B9A394;
+            --mocha-mousse: #9D7F70;
+            --chanterelle: #A18F84;
+            --baltic-amber: #A17C71;
+            --chocolate-martini: #5C4B44;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--cannoli-cream);
+            color: var(--chocolate-martini);
+        }
+        .font-heading {
+            font-family: 'Roboto Slab', serif;
+        }
+        .tab-button.active {
+            border-color: var(--mocha-mousse);
+            background-color: var(--cream-tan);
+            color: var(--chocolate-martini);
+            font-weight: 700;
+        }
+        .pill-button {
+            transition: all 0.3s ease;
+        }
+        .pill-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+        .secondary-button {
+            transition: all 0.2s ease;
+        }
+        .secondary-button:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 bg-gradient-to-br flex flex-col items-center justify-center z-50 p-4" style="background-image: linear-gradient(to bottom right, var(--sirocco), var(--baltic-amber), var(--chocolate-martini));">
+        <!-- Advertisement -->
+        <div id="ad-banner" class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow-lg max-w-xs w-full z-10">
+            <button id="close-ad" class="absolute -top-2 -right-2 bg-gray-700 text-white rounded-full h-6 w-6 flex items-center justify-center text-sm font-bold">&times;</button>
+            <img src="https://i.imgur.com/HHBbLpf.png" alt="Quảng cáo" class="w-full h-auto rounded" onerror="this.onerror=null;this.src='https://placehold.co/300x150/e2e8f0/64748b?text=Image+Not+Found';">
+        </div>
+
+        <div class="text-center" style="color: var(--cannoli-cream);">
+            <h1 class="font-heading text-4xl md:text-6xl font-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Bài Giảng Khoa Học Tự Nhiên Lớp 8</h1>
+            <p class="text-xl md:text-2xl mb-8" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Với Thầy Lâm</p>
+            <button id="start-learning-btn" class="pill-button text-stone-800 font-bold py-4 px-10 rounded-full text-lg shadow-lg" style="background-image: linear-gradient(to right, var(--cream-tan), var(--safari)); color: var(--chocolate-martini);">
+                Bắt đầu học
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="font-heading text-3xl md:text-4xl font-bold" style="color: var(--chocolate-martini);">Chào mừng các em đến với thế giới Khoa học Tự nhiên!</h1>
+            <p class="text-lg mt-2" style="color: var(--mocha-mousse);">Cùng Thầy Lâm khám phá những điều kỳ diệu của vạn vật.</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-8 border-b" style="border-color: var(--cream-tan);">
+            <nav class="flex flex-wrap justify-center -mb-px gap-x-2 sm:gap-x-4" aria-label="Tabs">
+                <button class="tab-button active py-3 px-4 border-b-2 border-transparent rounded-t-lg" style="color: var(--mocha-mousse);" data-tab="gioi-thieu">
+                    Giới thiệu
+                </button>
+                <button class="tab-button py-3 px-4 border-b-2 border-transparent rounded-t-lg" style="color: var(--mocha-mousse);" data-tab="ap-suat">
+                    Áp suất
+                </button>
+                <button class="tab-button py-3 px-4 border-b-2 border-transparent rounded-t-lg" style="color: var(--mocha-mousse);" data-tab="can-bang-pt">
+                    Cân bằng PTPƯ
+                </button>
+                <button class="tab-button py-3 px-4 border-b-2 border-transparent rounded-t-lg" style="color: var(--mocha-mousse);" data-tab="he-van-dong">
+                    Hệ vận động
+                </button>
+                <button class="tab-button py-3 px-4 border-b-2 border-transparent rounded-t-lg" style="color: var(--mocha-mousse);" data-tab="kiem-tra">
+                    Kiểm tra
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content">
+            <!-- Giới thiệu -->
+            <div id="gioi-thieu" class="tab-pane active-pane bg-white p-6 rounded-lg shadow-md">
+                <h2 class="font-heading text-2xl font-bold mb-4" style="color: var(--chocolate-martini);">Lời ngỏ từ Thầy Lâm</h2>
+                <p class="mb-4">Các em thân mến, các em có bao giờ tự hỏi tại sao bầu trời lại màu xanh, tại sao chúng ta có thể đi lại, hay tại sao một mẩu sắt nhỏ lại chìm trong khi con thuyền sắt khổng lồ lại nổi không? Khoa học tự nhiên chính là câu trả lời.</p>
+                <p class="mb-4">Nó không phải là những công thức khô khan, mà là một câu chuyện kỳ vĩ về thế giới quanh ta. Giống như một người kể chuyện ngụ ngôn, thầy sẽ dẫn dắt các em qua từng chương của câu chuyện đó. Chúng ta sẽ cùng nhau giải mã những bí ẩn, từ những hạt vô hình tạo nên vạn vật, đến những lực vô hình chi phối vũ trụ.</p>
+                <p>Hãy chuẩn bị một tâm hồn rộng mở và một trí tò mò, chúng ta cùng bắt đầu hành trình khám phá nhé!</p>
+            </div>
+
+            <!-- Áp suất -->
+            <div id="ap-suat" class="tab-pane hidden bg-white p-6 rounded-lg shadow-md">
+                <h2 class="font-heading text-2xl font-bold mb-4" style="color: var(--chocolate-martini);">Chương 1: Áp suất - Sức mạnh vô hình</h2>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Tóm tắt kiến thức</h3>
+                    <p class="mb-4">Giống như một đàn kiến nhỏ bé có thể khiêng được một vật lớn hơn chúng rất nhiều, vô số các phân tử không khí tuy nhẹ nhưng khi hợp sức lại tạo ra một áp lực khổng lồ lên mọi vật, đó là <span class="font-bold">áp suất khí quyển</span>.</p>
+                    <p class="mb-2"><span class="font-semibold">1. Áp suất lên một mặt:</span> Là độ lớn của áp lực bị ép trên một đơn vị diện tích.</p>
+                    <ul class="list-disc list-inside mb-4 p-3 rounded-md border-l-4" style="background-color: #F9F6F2; border-color: var(--cream-tan);">
+                        <li>Công thức: $p = \frac{F}{S}$</li>
+                        <li>Trong đó:
+                            <ul class="list-circle list-inside ml-4">
+                                <li>$p$: áp suất (N/m² hoặc Pascal - Pa)</li>
+                                <li>$F$: áp lực (N)</li>
+                                <li>$S$: diện tích bị ép (m²)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="mb-2"><span class="font-semibold">Ví dụ:</span> Một người nặng 600N đứng trên mặt đất bằng hai bàn chân có tổng diện tích 0.04m². Áp suất người đó tác dụng lên mặt đất là: $p = \frac{600}{0.04} = 15000$ Pa.</p>
+                </div>
+            </div>
+
+            <!-- Cân bằng phương trình -->
+            <div id="can-bang-pt" class="tab-pane hidden bg-white p-6 rounded-lg shadow-md">
+                <h2 class="font-heading text-2xl font-bold mb-4" style="color: var(--chocolate-martini);">Chương 2: Cân bằng phương trình & Bảo toàn khối lượng</h2>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Tóm tắt kiến thức</h3>
+                    <p class="mb-4">Trong hóa học, không có gì tự sinh ra hay mất đi, chúng chỉ chuyển từ dạng này sang dạng khác. Đây chính là tinh thần của <span class="font-bold">Định luật Bảo toàn khối lượng</span>. Việc cân bằng phương trình hóa học cũng giống như việc một người đầu bếp tài ba phải đong đếm nguyên liệu thật chính xác để tạo ra món ăn hoàn hảo.</p>
+                    <p class="mb-2"><span class="font-semibold">1. Định luật Bảo toàn khối lượng:</span> Tổng khối lượng của các chất sản phẩm bằng tổng khối lượng của các chất tham gia phản ứng.</p>
+                    <ul class="list-disc list-inside mb-4 p-3 rounded-md border-l-4" style="background-color: #F9F6F2; border-color: var(--cream-tan);">
+                        <li>Công thức: $m_{tham gia} = m_{sản phẩm}$</li>
+                    </ul>
+                    <p class="mb-2"><span class="font-semibold">2. Cân bằng phương trình:</span> Đặt các hệ số thích hợp trước công thức hóa học sao cho số nguyên tử của mỗi nguyên tố ở hai vế bằng nhau.</p>
+                    <p class="mb-2"><span class="font-semibold">Ví dụ:</span> Phản ứng tạo ra nước từ hydro và oxy.
+                    <br> Ban đầu: $H_2 + O_2 \rightarrow H_2O$.
+                    <br> Cân bằng: $2H_2 + O_2 \rightarrow 2H_2O$.
+                    <br> Vế trái có 4 nguyên tử H, 2 nguyên tử O. Vế phải cũng có 4 nguyên tử H, 2 nguyên tử O.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hệ vận động -->
+            <div id="he-van-dong" class="tab-pane hidden bg-white p-6 rounded-lg shadow-md">
+                <h2 class="font-heading text-2xl font-bold mb-4" style="color: var(--chocolate-martini);">Chương 3: Hệ vận động - Cỗ máy sinh học kỳ diệu</h2>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Tóm tắt kiến thức</h3>
+                    <p class="mb-4">Cơ thể chúng ta là một cỗ máy hoàn hảo. Để di chuyển, chúng ta cần sự phối hợp nhịp nhàng của bộ xương và hệ cơ. Xương giống như những đòn bẩy vững chắc, còn cơ bắp là động cơ tạo ra lực kéo. Câu chuyện về sự hợp tác này chính là nguyên lý hoạt động của <span class="font-bold">hệ vận động</span>.</p>
+                    <p class="mb-2"><span class="font-semibold">1. Cấu tạo:</span> Gồm bộ xương và hệ cơ.</p>
+                    <ul class="list-disc list-inside mb-4 p-3 rounded-md border-l-4" style="background-color: #F9F6F2; border-color: var(--cream-tan);">
+                        <li><span class="font-semibold">Bộ xương:</span> Tạo khung, bảo vệ cơ quan, là nơi bám của cơ.</li>
+                        <li><span class="font-semibold">Hệ cơ:</span> Gồm cơ vân (cơ xương), có khả năng co và dãn để tạo ra lực.</li>
+                    </ul>
+                    <p class="mb-2"><span class="font-semibold">2. Nguyên lý hoạt động:</span> Khi cơ co, nó sẽ kéo xương, làm cho các khớp chuyển động, tạo ra cử động. Các cơ thường hoạt động theo từng cặp đối kháng (một cơ co thì cơ kia dãn).</p>
+                    <p class="mb-2"><span class="font-semibold">Ví dụ:</span> Khi gập cẳng tay, cơ nhị đầu (bắp tay trước) co, trong khi cơ tam đầu (bắp tay sau) dãn ra.</p>
+                </div>
+            </div>
+
+            <!-- Kiểm tra -->
+            <div id="kiem-tra" class="tab-pane hidden">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                     <h2 class="font-heading text-2xl font-bold mb-4" style="color: var(--chocolate-martini);">Bài kiểm tra tổng hợp</h2>
+                     <p class="mb-4">Hoàn thành bài kiểm tra dưới đây để củng cố kiến thức nhé!</p>
+                     <iframe 
+                        src="https://hwsci8-20250825.netlify.app/" 
+                        class="w-full h-[80vh] border-2 rounded-lg"
+                        style="border-color: var(--cream-tan);"
+                        title="Bài kiểm tra Khoa học Tự nhiên 8">
+                     </iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- General UI Logic ---
+        const startLearningBtn = document.getElementById('start-learning-btn');
+        const splashScreen = document.getElementById('splash-screen');
+        const mainContent = document.getElementById('main-content');
+        const closeAdBtn = document.getElementById('close-ad');
+        const adBanner = document.getElementById('ad-banner');
+
+        startLearningBtn.addEventListener('click', () => {
+            splashScreen.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-500');
+            mainContent.classList.remove('hidden');
+            setTimeout(() => splashScreen.classList.add('hidden'), 500);
+        });
+
+        closeAdBtn.addEventListener('click', () => {
+            adBanner.style.display = 'none';
+        });
+
+        // --- Tab System Logic ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                tabPanes.forEach(pane => {
+                    if (pane.id === tabId) {
+                        pane.classList.remove('hidden');
+                        pane.classList.add('active-pane');
+                    } else {
+                        pane.classList.add('hidden');
+                        pane.classList.remove('active-pane');
+                    }
+                });
+            });
+        });
+
+    });
+    </script>
+</body>
+</html>
